@@ -1,0 +1,31 @@
+# Copy to terraform.tfvars and fill in your values.
+# Do not commit terraform.tfvars (it's in .gitignore).
+
+# Proxmox API
+proxmox_endpoint = "https://192.168.1.10:8006/"
+proxmox_insecure = true
+proxmox_username = "root@pam"
+proxmox_password = "your-proxmox-password"
+
+# Or use an API token instead (recommended for production):
+# proxmox_api_token = "user@pam!tokenid=your-secret"
+# proxmox_ssh_username = "root"  # required when using API token
+
+# SSH to Proxmox node (required for uploading cloud-init snippets)
+proxmox_ssh_agent    = true
+proxmox_ssh_username = null  # set to "root" or your SSH user if using API token
+
+# VM / node
+node_name = "pve"
+vm_id     = 200
+vm_name   = "plex"
+bridge    = "vmbr0"
+
+# Storage (ensure "local" has Snippets enabled in Proxmox: Datacenter → Storage → local → Edit → Content: add "Snippets")
+datastore_id         = "local-lvm"
+snippets_datastore_id = "local"
+
+# VM resources
+memory_mb  = 4096
+cores      = 2
+disk_size_gb = 32
